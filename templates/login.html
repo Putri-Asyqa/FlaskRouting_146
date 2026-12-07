@@ -1,28 +1,35 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <title>Form Login</title>
 
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='static.css') }}">
 </head>
 
 <body>
 
-    <h1>Form Login</h1>
+    <div class="login-container">
 
-    <form action="{{ url_for('login') }}" method="post">
+        <h1>Form Login</h1>
 
-        <label for="nm">Enter Name:</label>
+        <form action="{{ url_for('login') }}" method="post">
 
-        <input type="text" id="nm" name="nm" required>
+            <label for="nm">Enter Name:</label>
 
-        <button type="submit">Submit</button>
+            <input type="text" id="nm" name="nm" required>
 
-    </form>
+            <button type="submit">Submit</button>
 
-    {% if error %}
-        <p>{{ error }}</p>
-    {% endif %}
+        </form>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+    </div>
 
 </body>
 </html>
